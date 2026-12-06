@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ParcelBox<T extends Parcel> {
-    private final int maxWeight;
+    private int maxWeight;
+    private int currentWeight;
 
     private final List<T> parcels = new ArrayList<>();
 
@@ -13,11 +14,9 @@ public class ParcelBox<T extends Parcel> {
     }
 
     public void addParcel(T parcel) {
-        int totalSum = 0;
-        for (T currentParcel : parcels) {
-            totalSum += currentParcel.getWeight();
-        }
-        if (maxWeight >= (totalSum + parcel.getWeight())) {
+        int weight = parcel.getWeight();
+        if (maxWeight >= (weight + currentWeight)) {
+            currentWeight += weight;
             parcels.add(parcel);
             System.out.println("Посылка помещена в коробку");
         } else {
@@ -27,5 +26,9 @@ public class ParcelBox<T extends Parcel> {
 
     public List<T> getAllParcels() {
         return parcels;
+    }
+
+    public void setMaxWeight(int maxWeight) {
+        this.maxWeight = maxWeight;
     }
 }

@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ParcelBoxTest {
     private ParcelBox<StandardParcel> parcelBox;
-    private final StandardParcel standardParcel = new StandardParcel("Книга", "Москва", 5, 1);
 
     @BeforeEach
     public void setUp() {
@@ -16,22 +15,22 @@ public class ParcelBoxTest {
 
     @Test
     public void shouldAddParcelBelowWeightLimit() {
+        StandardParcel standardParcel = new StandardParcel("Книга", "Москва", 9, 1);
         parcelBox.addParcel(standardParcel);
         assertEquals(1, parcelBox.getAllParcels().size());
     }
 
     @Test
     public void shouldAddParcelAtWeightLimit() {
+        StandardParcel standardParcel = new StandardParcel("Книга", "Москва", 10, 1);
         parcelBox.addParcel(standardParcel);
-        parcelBox.addParcel(standardParcel);
-        assertEquals(2, parcelBox.getAllParcels().size());
+        assertEquals(1, parcelBox.getAllParcels().size());
     }
 
     @Test
     public void shouldNotAddParcelAboveWeightLimit() {
+        StandardParcel standardParcel = new StandardParcel("Книга", "Москва", 11, 1);
         parcelBox.addParcel(standardParcel);
-        parcelBox.addParcel(standardParcel);
-        parcelBox.addParcel(standardParcel);
-        assertEquals(2, parcelBox.getAllParcels().size());
+        assertEquals(0, parcelBox.getAllParcels().size());
     }
 }

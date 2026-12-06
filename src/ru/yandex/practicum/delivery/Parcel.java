@@ -1,10 +1,10 @@
 package ru.yandex.practicum.delivery;
 
 public abstract class Parcel {
-    private final String description;
-    private final String deliveryAddress;
-    private final int weight;
-    private final int sendDay;
+    private String description;
+    private String deliveryAddress;
+    private int weight;
+    private int sendDay;
 
     protected Parcel(String description, String deliveryAddress, int weight, int sendDay) {
         this.description = description;
@@ -42,4 +42,20 @@ public abstract class Parcel {
     }
 
     protected abstract int getBaseCost();
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
+    }
+
+    public void setWeight(int weight) {
+        this.weight = weight;
+    }
+
+    public void setSendDay(int sendDay) {
+        this.sendDay = sendDay;
+    }
 }
